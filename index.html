@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;
+    background:linear-gradient(#0f0a2e,#4a1a6b);font-family:sans-serif;text-align:center;overflow-x:hidden;padding-bottom:70px}
+  .kartu{background:#fff4fa;color:#3a1c4a;border:5px solid #ffd35c;border-radius:30px;
+    padding:28px 20px;margin:16px;max-width:380px;box-shadow:0 0 40px #ff4f93}
+  h1{color:#ff4f93}
+  .besar{font-size:80px;margin:10px 0}
+  button{border:0;border-radius:30px;padding:12px 24px;margin:6px;background:#ff4f93;
+    color:white;font-size:16px;cursor:pointer}
+  li{list-style:none;background:#ffe3ef;border-radius:12px;padding:10px;margin:8px 0}
+  ul{padding:0}
+  .hati{position:fixed;bottom:-50px;font-size:32px;pointer-events:none;z-index:20;animation:naik 3s linear forwards}
+  @keyframes naik{to{transform:translateY(-115vh) rotate(360deg)}}
+  #love{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap}
+  #layar{display:none;position:fixed;inset:0;background:#0f0a2e;z-index:10;flex-direction:column;
+    align-items:center;color:white;padding:20px;overflow-y:auto;box-sizing:border-box}
+  #isi{margin-top:auto}
+  #lanjut{margin-bottom:auto;flex-shrink:0}
+  .foto{max-width:100%;max-height:60vh;border:8px solid white;border-radius:20px}
+  .galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:auto}
+  .galeri img{width:100%;height:28vh;object-fit:cover;border-radius:15px}
+</style>
+</head>
+<body>
+<div class="kartu" id="kartu">
+  <div class="besar" id="muka">💌</div>
+  <h1 id="judul">Ada surat buat Sayang</h1>
+  <p id="teks">Eeett Besarin volumenya dulu, ya 🤭</p>
+  <button id="tombol">semoga ayang sukaaa</button>
+</div>
+
+<audio id="musik" src="musik.mp3" loop></audio>
+<button id="love">I love you ayanggg 💖</button>
+<div id="layar">
+  <div id="isi"></div>
+  <button id="lanjut">tekan ini tekan 👉</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// ===== SLIDE (foto dan tulisan) =====
+const slide = [
+  `<img class="foto,jpg" src="foto.jpg"><h2>kurasa, bagian terbaik dari tahun ini adalah masih denganmu🥰</h2>`,
+  `<h1>💌</h1><h2>terima kasih sudah ada di dalam cerita tahun ini,<br>mungkin terdengar sederhana, tapi kehadiranmu berarti begitu banyak buatku.</h2>`,
+  `<h1>🍜</h1><h2>untuk tahun depan dan seterusnya:<br>aku berharap kita masih diberi waktu untuk saling menjaga, menumbuhkan lebih banyak tawa, dan tetap pulang ke ruang yg sama.</h2>`,
+  `<h2>Bonus: baaa! capa nihh 🤪</h2>
+   <div class="galeri">
+     <img src="lucu1.jpg"><img src="lucu3.jpg">
+     <img src="lucu2.jpg"><img src="lucu4.jpg">
+   </div>
+   <h3>Tetap sayang aku ya wleeek. SELAMAT TAHUN BARUUUU GANTENGGG 💖</h3>`
+];
+
+// ===== BUNYI GONG =====
+function gong() {
+  const a = new (window.AudioContext || window.webkitAudioContext)();
+  [110, 164, 221, 287].forEach(f => {
+    const o = a.createOscillator(), v = a.createGain();
+    o.frequency.value = f;
+    v.gain.setValueAtTime(0.25, a.currentTime);
+    v.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 4);
+    o.connect(v).connect(a.destination);
+    o.start();
+    o.stop(a.currentTime + 4);
+  });
+}
+
+// ===== HATI BERTERBANGAN =====
+function kembangApi() {
+  for (let i = 0; i < 60; i++) {
+    const h = document.createElement("div");
+    h.className = "hati";
+    h.textContent = ["💖","✨","🎆","🎉","💕"][i % 5];
+    h.style.left = Math.random() * 95 + "vw";
+    h.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+}
+
+// ===== KEMBANG API DI SETIAP KLIK =====
+document.addEventListener("click", function (e) {
+  for (let i = 0; i < 24; i++) {
+    const p = document.createElement("div");
+    p.textContent = ["💖","✨","🎆","🎉"][i % 4];
+    p.style.cssText = "position:fixed; z-index:9999; font-size:28px; pointer-events:none";
+    p.style.left = e.clientX + "px";
+    p.style.top = e.clientY + "px";
+    document.body.appendChild(p);
+    const sudut = i / 24 * Math.PI * 2;
+    const jarak = 100 + Math.random() * 150;
+    p.animate([
+      { transform: "translate(0, 0)", opacity: 1 },
+      { transform: `translate(${Math.cos(sudut) * jarak}px, ${Math.sin(sudut) * jarak}px)`, opacity: 0 }
+    ], { duration: 1200, easing: "ease-out", fill: "forwards" });
+    setTimeout(() => p.remove(), 1300);
+  }
+}, true);
+
+// ===== UCAPAN DAN HARAPAN =====
+function ucapan() {
+  gong();
+  kembangApi();
+  $("kartu").innerHTML = `
+    <div class="besar">🥰</div>
+    <h1>Happy New Year 2027, Sayangkuuu gantenggg!</h1>
+    <p>Makasih sudah bertahan sama aku ya ayanggg, padahal kadang aku nyebelin (sedikit aja kok).
+    makasih ya ayang sudah milih aku untuk terus bertahan.ketika dunia lagi ga berpihak ke ayang maaf jika hari itu aku mungkin buat riuh, tapi 1 hal yg harus ayang tau kalau aku tulus sayang dan mau terus ada disetiap proses ayang</p>
+    <h3>Harapanku di 2027</h3>
+    <ul>
+      <li>🌷 ayang sehat dan bahagia terus, kita semua sehat dan bahagiaa</li>
+      <li>💰 Rezeki lancar, biar bisa jajan bareng hihiw</li>
+      <li>🤝 semoga kedepannya kita selalu punya cara untuk bertahan</li>
+      <li>💍 aku makin cantik, ayang makin ganteng yash yash</li>
+    </ul>
+    <p><b>Aku sayang banget sama pacarku ini, untuk seterusnya 💖</b></p>`;
+  $("love").style.display = "block";
+}
+
+// ===== TOMBOL-TOMBOL =====
+$("tombol").onclick = () => {
+  gong();
+  $("musik").volume = 0.6;
+  $("musik").play();
+  $("tombol").remove();
+  $("judul").textContent = "Siap-siap cintaaa...";
+  $("teks").textContent = "";
+  let n = 3;
+  $("muka").textContent = n;
+  const waktu = setInterval(() => {
+    n--;
+    $("muka").textContent = n;
+    if (n === 0) { clearInterval(waktu); ucapan(); }
+  }, 1000);
+};
+
+let ke = 0;
+function tampil() {
+  $("isi").innerHTML = slide[ke];
+  $("lanjut").textContent = ke === slide.length - 1 ? "Yeayy Selesai 💖" : "KLIK Sayangkuuu 👉";
+}
+$("love").onclick = () => {
+  ke = 0;
+  tampil();
+  $("layar").style.display = "flex";
+};
+$("lanjut").onclick = () => {
+  ke++;
+  if (ke < slide.length) tampil();
+  else $("layar").style.display = "none";
+};
+</script>
+</body>
+</html>

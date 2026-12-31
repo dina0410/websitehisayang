@@ -1,0 +1,78 @@
+
+/* ===== BACKGROUND HALAMAN ===== */
+.page {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 22px;
+    box-sizing: border-box;
+
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 182, 193, 0.25), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(255, 105, 180, 0.20), transparent 35%),
+        linear-gradient(135deg, #2b1025, #51243f, #30152d);
+
+    color: #fff0f5;
+}
+
+/* ===== HALAMAN AKTIF ===== */
+.page.active {
+    display: flex;
+    animation: pageFade 0.8s ease;
+}
+
+/* ===== ANIMASI PERPINDAHAN ===== */
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== EFEK CAHAYA ===== */
+.page::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 182, 193, 0.10);
+    filter: blur(90px);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    pointer-events: none;
+}
+
+.page::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 105, 180, 0.12);
+    filter: blur(90px);
+    border-radius: 50%;
+    bottom: -100px;
+    right: -100px;
+    pointer-events: none;
+}
+
+/* ===== RESPONSIVE HP ===== */
+@media screen and (max-width: 600px) {
+    .page {
+        padding: 25px 15px;
+        min-height: 100vh;
+    }
+}
